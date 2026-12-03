@@ -746,6 +746,7 @@
                     <button id="sort-time-btn" type="button" class="header-btn sort-btn active">🕒 依時間排序</button>
                     <button id="sort-score-btn" type="button" class="header-btn sort-btn">⭐ 依星數排序</button>
                     <button id="video-hub-btn" type="button" class="header-btn video-hub-btn">🎬 案例操作示範影片專區</button>
+                    <button id="site-qr-btn" type="button" class="header-btn">📱 本站 QR Code</button>
                 </div>
             </div>
         </header>
@@ -1750,15 +1751,15 @@
             const qrImg = document.getElementById('qr-img');
             qrImg.addEventListener('click', () => qrImg.classList.toggle('zoom'));
             qrDialog.addEventListener('click', e => { if (e.target === qrDialog) qrDialog.close(); });
-            function openQr(card) {
-                const url = card.dataset.href;
+            function openQr(url, title) {
                 const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
                 qrImg.src = qr.createDataURL(8, 2);
                 qrImg.classList.remove('zoom');
-                document.getElementById('qr-title').textContent = card.querySelector('h2')?.textContent.replace(/^案例 \d+/, '') || '';
+                document.getElementById('qr-title').textContent = title;
                 const a = document.getElementById('qr-url'); a.href = url; a.textContent = url;
                 qrDialog.showModal();
             }
+            document.getElementById('site-qr-btn').addEventListener('click', () => openQr('https://cormort.github.io/', document.querySelector('header h1').textContent));
 
             // 1. 初始化資料結構與讀取釘選名單（立即由卡片 DOM 提取日期，0 秒秒開排序）
             let cardDataList = originalCards.map(card => {
@@ -1813,7 +1814,8 @@
                 const qrBtn = e.target.closest('.qr-btn');
                 if (qrBtn) {
                     e.stopPropagation();
-                    openQr(qrBtn.closest('.card'));
+                    const card = qrBtn.closest('.card');
+                    openQr(card.dataset.href, card.querySelector('h2')?.textContent.replace(/^案例 \d+/, '') || '');
                     return;
                 }
                 if (e.target.closest('.video-menu')) return;  // 展開／收合影片清單，不開啟工具
