@@ -477,7 +477,7 @@
         #qr-dialog h3 { margin: 0 0 0.6rem; font-size: 1rem; }
         #qr-img { width: 220px; height: 220px; cursor: zoom-in; image-rendering: pixelated; transition: width 0.2s, height 0.2s; }
         #qr-img.zoom { width: min(80vw, 80vh); height: min(80vw, 80vh); cursor: zoom-out; }
-        #qr-url { display: block; font-size: 0.75rem; word-break: break-all; margin: 0.5rem 0; color: #475569; }
+        #qr-url { display: block; font-size: 1.05rem; font-weight: 700; word-break: break-all; margin: 0.4rem 0 0.6rem; color: #1d4ed8; }
 
         /* --- 示範影片彈窗 (Video Modal) --- */
         .video-modal-backdrop {
@@ -1247,6 +1247,7 @@
         <h3 id="qr-title"></h3>
         <img id="qr-img" alt="QR Code" title="點擊放大／縮小">
         <a id="qr-url" target="_blank" rel="noopener noreferrer"></a>
+        <button id="qr-copy" class="qr-btn" type="button">📋 複製網址</button>
         <button class="qr-btn" type="button" onclick="this.closest('dialog').close()">關閉</button>
     </dialog>
 
@@ -1751,6 +1752,9 @@
             const qrImg = document.getElementById('qr-img');
             qrImg.addEventListener('click', () => qrImg.classList.toggle('zoom'));
             qrDialog.addEventListener('click', e => { if (e.target === qrDialog) qrDialog.close(); });
+            const qrCopy = document.getElementById('qr-copy');
+            qrCopy.addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('qr-url').href)
+                .then(() => { qrCopy.textContent = '✅ 已複製'; setTimeout(() => qrCopy.textContent = '📋 複製網址', 1500); }));
             function openQr(url, title) {
                 const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
                 qrImg.src = qr.createDataURL(8, 2);
