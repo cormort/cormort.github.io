@@ -1974,6 +1974,10 @@
                                 const data = await response.json();
                                 popularityScore = data.stargazers_count + data.watchers_count;
                                 displayCount = popularityScore.toString();
+                                // 卡片日期改用 GitHub 最後推送日（台灣時間），寫死的日期只當離線備援
+                                const pushed = new Date(data.pushed_at).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+                                const timeEl = item.element.querySelector('.update-time');
+                                if (timeEl && pushed > item.date) { item.date = pushed; timeEl.textContent = `更新: ${pushed}`; }
                             } else {
                                 displayCount = "-";
                             }
@@ -1991,8 +1995,8 @@
                     if (badge) badge.innerHTML = badgeText;
                 }
 
-                // 若當前是以星數排序，背景抓取完星數後自動刷新一次排序
-                if (sortBy === 'score') {
+                // 背景抓完星數與更新日後自動刷新一次排序
+                if (sortBy === 'score' || sortBy === 'date') {
                     renderCards();
                 }
             })();
