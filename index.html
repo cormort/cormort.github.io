@@ -1255,29 +1255,6 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="card" data-href="#" data-id="mini-acl">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
-                    <div class="card-icon">🔍</div>
-                    <div class="card-content">
-                        <h2>mini-acl 本機稽核分析工作台</h2>
-                        <p>類 ACL 指令的電腦輔助查核：匯入 CSV、Excel、PDF，欄位檢核、重複與 Benford 分析、查核包、匯出 Excel 底稿；資料只在本機處理（本機執行，未公開）。</p>
-                        <div class="card-footer">
-                            <div class="card-footer-left">
-                                <span class="card-tag tag-system">系統平台</span>
-                                <details class="video-menu">
-                                    <summary class="video-menu-toggle" title="展開教學影片清單">🎬 教學影片（2）</summary>
-                                    <div class="video-menu-list">
-                                        <button class="video-pill-btn video-menu-item" type="button" data-video="tool_mini_acl" title="觀看工具介紹影片">介紹影片</button>
-                                        <button class="video-pill-btn video-menu-item" type="button" data-video="tool_mini_acl_pdf_raw" title="觀看 PDF 原始詞 ETL 教學影片">PDF 走 ETL</button>
-                                        <button class="video-pill-btn video-menu-item" type="button" data-video="tool_mini_acl_phash" title="觀看重複照片比對教學影片">重複照片比對</button>
-                                    </div>
-                                </details>
-                            </div>
-                            <span class="update-time">更新: 2026-12-09</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </main>
 
@@ -1428,33 +1405,6 @@
                 file: 'videos/fund_month_report_intro.mp4',
                 url: 'https://huggingface.co/spaces/cormort/fund-month-report',
                 cardId: 'fund-month-report'
-            },
-            'tool_mini_acl': {
-                caseNum: '工具介紹',
-                title: 'mini-acl 本機稽核分析工作台',
-                subtitle: '匯入、檢核、查核、註記、匯出底稿（約 2.5 分鐘，含語音旁白）',
-                desc: '以付款明細示範：匯入 CSV 自動欄位檢核、找重複發票並寫查核註記、Benford 首位數分析、AP 查核包 14 項測試一鍵跑完，最後匯出 Excel 底稿。資料只在本機處理。',
-                file: 'videos/tool_mini_acl.mp4',
-                url: '#',
-                cardId: 'mini-acl'
-            },
-            'tool_mini_acl_pdf_raw': {
-                caseNum: '工具介紹',
-                title: 'mini-acl：PDF 走 ETL（IMPORT … RAW）',
-                subtitle: '自動切欄不合用時，匯入原始詞再依座標切欄（約 2 分鐘，含語音旁白）',
-                desc: '以央行預算書金融保險成本明細表示範：IMPORT … RAW 把每個詞連同座標匯入，用一條 SQL 依座標組回編號、名稱、各年度金額，連帶英文字母的科目編號也讀得到；規則存成腳本可重跑。',
-                file: 'videos/tool_mini_acl_pdf_raw.mp4',
-                url: '#',
-                cardId: 'mini-acl'
-            },
-            'tool_mini_acl_phash': {
-                caseNum: '工具介紹',
-                title: 'mini-acl：重複照片比對（IMPORT … IMAGES）',
-                subtitle: '從 PDF、Word 抽出照片算指紋，找出重複請款的照片（約 2 分鐘，含語音旁白）',
-                desc: '以三份請款文件示範（照片為示意圖）：IMAGES 一次匯入整個資料夾的照片並計算感知雜湊（pHash），用一條 SQL 以 hamming() 兩兩比對，抓出換了大小重複使用的照片；裁切、翻拍的照片抓不到，結果需人工覆核。',
-                file: 'videos/tool_mini_acl_phash.mp4',
-                url: '#',
-                cardId: 'mini-acl'
             },
             'tool_word_table_extractor': {
                 caseNum: '工具介紹',
