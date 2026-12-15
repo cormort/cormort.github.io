@@ -8,6 +8,13 @@
     <meta name="theme-color" content="#EDF2EB">
     <link rel="apple-touch-icon" href="icon-192.png">
     <title>中央政府特種基金AI智能分析平台</title>
+    <meta name="description" content="中央政府特種基金 AI 智能分析平台：預算解析、Excel 勾稽、PDF 比對與視覺化分析等工具的整合入口">
+    <link rel="canonical" href="https://cormort.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cormort.github.io/">
+    <meta property="og:title" content="中央政府特種基金AI智能分析平台">
+    <meta property="og:description" content="預算解析、Excel 勾稽、PDF 比對與視覺化分析等工具的整合入口">
+    <meta property="og:image" content="https://cormort.github.io/icon-512.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         /* --- 變數與基礎設定 --- */
@@ -163,9 +170,7 @@
 
         /* --- 卡片設計 --- */
         .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
             border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 1.5rem;
@@ -173,7 +178,7 @@
             color: inherit;
             display: flex;
             flex-direction: column;
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
             position: relative;
             overflow: hidden;
@@ -242,7 +247,7 @@
 
         .update-time {
             font-size: 0.75rem;
-            color: #94a3b8;
+            color: #475569;
             font-weight: 500;
         }
 
@@ -262,6 +267,8 @@
             align-items: center;
         }
 
+        .click-badge[hidden] { display: none; }
+
         /* --- 釘選按鈕 (左上) --- */
         .pin-btn {
             position: absolute;
@@ -271,7 +278,8 @@
             cursor: pointer;
             z-index: 10;
             opacity: 0.3; /* 未釘選時半透明 */
-            transition: all 0.2s ease;
+            padding: 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
             background: rgba(255, 255, 255, 0.8);
             border: 1px solid var(--card-border);
             border-radius: 50%;
@@ -361,7 +369,7 @@
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             box-shadow: 0 2px 6px rgba(0,0,0,0.04);
             display: inline-flex;
             align-items: center;
@@ -393,9 +401,13 @@
             transform: translateY(-2px) scale(1.02);
         }
 
-        .card {
-            cursor: pointer;
-        }
+        /* 整張卡片可點：連結的 ::after 鋪滿卡片，其他按鈕疊在上層 */
+        .card-link { color: inherit; text-decoration: none; }
+        .card-link::after { content: ''; position: absolute; inset: 0; }
+        .card-link:focus-visible { outline: none; }
+        .card-link:focus-visible::after { outline: 3px solid var(--primary-color); outline-offset: -3px; border-radius: 16px; }
+        .card .video-pill-btn, .card .qr-btn, .card .video-menu { position: relative; z-index: 1; }
+        .pin-btn:focus-visible { opacity: 1; }
 
         .card-content h2 {
             display: flex;
@@ -436,7 +448,7 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
         }
 
@@ -477,6 +489,7 @@
         #qr-dialog h3 { margin: 0 0 0.6rem; font-size: 1rem; }
         #qr-img { width: 220px; height: 220px; cursor: zoom-in; image-rendering: pixelated; transition: width 0.2s, height 0.2s; }
         #qr-img.zoom { width: min(80vw, 80vh); height: min(80vw, 80vh); cursor: zoom-out; }
+        #qr-img[hidden] { display: none; }
         #qr-url { display: block; font-size: 1.05rem; font-weight: 700; word-break: break-all; margin: 0.4rem 0 0.6rem; color: #1d4ed8; }
 
         /* --- 示範影片彈窗 (Video Modal) --- */
@@ -565,7 +578,7 @@
             align-items: center;
             justify-content: center;
             color: #64748b;
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s, color 0.2s;
             line-height: 1;
         }
 
@@ -639,7 +652,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s;
         }
 
         .video-action-primary {
@@ -692,7 +705,7 @@
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: border-color 0.2s, background-color 0.2s, color 0.2s;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -717,9 +730,12 @@
             .video-modal-body { padding: 1rem 1.2rem; }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .card:hover, .card:hover .card-icon { transform: none; }
+        }
     </style>
 <!-- Google tag (gtag.js) -->
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GHGBM401HN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -753,25 +769,25 @@
 
         <main>
             <div class="filter-bar">
-                <input id="project-search" type="search" placeholder="🔍 搜尋專案名稱或說明…">
-                <button class="filter-chip active" type="button" data-tag="">全部</button>
-                <button class="filter-chip" type="button" data-tag="tag-parser">預算解析</button>
-                <button class="filter-chip" type="button" data-tag="tag-pdf">PDF 工具</button>
-                <button class="filter-chip" type="button" data-tag="tag-excel">Excel / 文件</button>
-                <button class="filter-chip" type="button" data-tag="tag-viz">視覺化分析</button>
-                <button class="filter-chip" type="button" data-tag="tag-system">系統平台</button>
-                <button class="filter-chip" type="button" data-tag="tag-api">AI & API</button>
-                <button class="filter-chip" type="button" data-tag="tag-demo">🎬 課程案例示範</button>
-                <button class="filter-chip" type="button" data-tag="pinned">📌 已釘選</button>
+                <input id="project-search" type="search" aria-label="搜尋專案" placeholder="🔍 搜尋專案名稱或說明…">
+                <button class="filter-chip active" type="button" aria-pressed="true" data-tag="">全部</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-parser">預算解析</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-pdf">PDF 工具</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-excel">Excel / 文件</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-viz">視覺化分析</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-system">系統平台</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-api">AI & API</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-demo">🎬 課程案例示範</button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-tag="pinned">📌 已釘選</button>
             </div>
             <p id="no-result" hidden>找不到符合的專案</p>
             <div class="grid-container" id="card-container">
-                <div class="card" data-href="https://cormort.github.io/word-table-extractor/" data-id="docx-extractor">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="docx-extractor">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 Docx表格提取合併器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📖</div>
                     <div class="card-content">
-                        <h2>Docx表格提取合併器</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/word-table-extractor/" target="_blank" rel="noopener noreferrer">Docx表格提取合併器</a></h2>
                         <p>上傳多個Docx檔案，提取表格進行合併。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -781,14 +797,14 @@
                             <span class="update-time">更新: 2026-05-20</span>
                         </div>
                     </div>
-                </div>
+                </article>
                 
-                <div class="card" data-href="https://cormort.github.io/pdfviewer_v2/" data-id="pdf-viewer">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="pdf-viewer">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 模擬題、說帖查找神器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📖</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 1</span>模擬題、說帖查找神器</h2>
+                        <h2><span class="case-tag">案例 1</span><a class="card-link" href="https://cormort.github.io/pdfviewer_v2/" target="_blank" rel="noopener noreferrer">模擬題、說帖查找神器</a></h2>
                         <p>上傳多個 PDF 檔案，跨檔查找特定關鍵字的頁面，加速資料盤點與重要條文比對。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -798,14 +814,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
                 <!-- 案例 2 -->
-                <div class="card" data-href="https://cormort.github.io/subunit-budget-tool/" data-id="subunit-budget-tool">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="subunit-budget-tool">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 基金資料庫與分析說明產生器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 2</span>基金資料庫與分析說明產生器</h2>
+                        <h2><span class="case-tag">案例 2</span><a class="card-link" href="https://cormort.github.io/subunit-budget-tool/" target="_blank" rel="noopener noreferrer">基金資料庫與分析說明產生器</a></h2>
                         <p>內建主計總處 110–116 年度非營業特種基金分析說明資料庫，開啟即可依年度、基金、標題或關鍵字查詢；也能匯入自己的 docx 合併。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -815,15 +831,15 @@
                             <span class="update-time">更新: 2026-11-24</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 
-                <div class="card" data-href="https://cormort.github.io/fund-financial-statement/" data-id="fund-financial">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="fund-financial">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 財務資訊價值推進器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📖</div>
                     <div class="card-content">
-                        <h2>財務資訊價值推進器</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/fund-financial-statement/" target="_blank" rel="noopener noreferrer">財務資訊價值推進器</a></h2>
                         <p>上傳特種基金10年度JSON檔案，產生視覺化圖表及簡易查詢功能。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -833,14 +849,14 @@
                             <span class="update-time">更新: 2026-05-25</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://huggingface.co/spaces/cormort/fund-law-api" data-id="fund-law-api">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="fund-law-api">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 法規資料庫 API">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🧠</div>
                     <div class="card-content">
-                        <h2>法規資料庫 API</h2>
+                        <h2><a class="card-link" href="https://huggingface.co/spaces/cormort/fund-law-api" target="_blank" rel="noopener noreferrer">法規資料庫 API</a></h2>
                         <p>基於 Hugging Face 的法規檢索與問答服務 API 介面，支援智能語意搜尋。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -850,14 +866,14 @@
                             <span class="update-time">更新: 2026-04-15</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/excel_merge/" data-id="excel-merge">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="excel-merge">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 Excel貼表神器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📊</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 3A</span>Excel貼表神器</h2>
+                        <h2><span class="case-tag">案例 3A</span><a class="card-link" href="https://cormort.github.io/excel_merge/" target="_blank" rel="noopener noreferrer">Excel貼表神器</a></h2>
                         <p>一次匯入大量excel檔案，選擇指定工作表貼上，節省重複開啟檔案複製貼上作業，適用於相同欄位調查表。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -867,14 +883,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/multi-xlsx_merge/" data-id="multi-xlsx-merge">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="multi-xlsx-merge">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 XLSX合併工具">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📑</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 3B</span>XLSX合併工具</h2>
+                        <h2><span class="case-tag">案例 3B</span><a class="card-link" href="https://cormort.github.io/multi-xlsx_merge/" target="_blank" rel="noopener noreferrer">XLSX合併工具</a></h2>
                         <p>用於批次、大批量合併多個版型(欄及列需完全相同) Excel 試算表，依儲存格位置自動化整併加總。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -884,14 +900,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/budget-opinion-reviewer/" data-id="budget-opinion">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="budget-opinion">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 預算審查意見檢誤系統(含docx金額驗算)">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📋</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 4A</span>預算審查意見檢誤系統(含docx金額驗算)</h2>
+                        <h2><span class="case-tag">案例 4A</span><a class="card-link" href="https://cormort.github.io/budget-opinion-reviewer/" target="_blank" rel="noopener noreferrer">預算審查意見檢誤系統(含docx金額驗算)</a></h2>
                         <p>自動判定並過濾預算意見文字，高亮潛在錯誤，並由 docx 抽取文字金額驗算品管。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -901,14 +917,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/excel-validator/" data-id="excel-validator">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="excel-validator">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 Excel驗算神器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">✅</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 4B</span>Excel驗算神器</h2>
+                        <h2><span class="case-tag">案例 4B</span><a class="card-link" href="https://cormort.github.io/excel-validator/" target="_blank" rel="noopener noreferrer">Excel驗算神器</a></h2>
                         <p>快速驗算excel欄、列合計數正確性，支援跳欄、列或連續選取，秒抓算術與加總錯誤。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -918,14 +934,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
                 <!-- 案例 5 -->
-                <div class="card" data-href="https://cormort.github.io/json_xml_reader/" data-id="json-xml-reader">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="json-xml-reader">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 資料分析與轉換儀表板">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">⚡</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 5</span>資料分析與轉換儀表板</h2>
+                        <h2><span class="case-tag">案例 5</span><a class="card-link" href="https://cormort.github.io/json_xml_reader/" target="_blank" rel="noopener noreferrer">資料分析與轉換儀表板</a></h2>
                         <p>解析複雜 JSON/XML 及 OpenData API 回應，自動偵測分頁未完全並將巢狀欄位扁平化匯出。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -935,15 +951,15 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 
-                <div class="card" data-href="https://huggingface.co/spaces/cormort/time-series-forecast" data-id="time-series">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="time-series">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 時間序列預測">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📈</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 6A</span>時間序列預測</h2>
+                        <h2><span class="case-tag">案例 6A</span><a class="card-link" href="https://huggingface.co/spaces/cormort/time-series-forecast" target="_blank" rel="noopener noreferrer">時間序列預測</a></h2>
                         <p>根據歷史資料，自動辨識民國年表頭，透過演算法產生各種預測數據並繪製未來趨勢圖。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -953,14 +969,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://huggingface.co/spaces/cormort/tw_statistic_map" data-id="tw-map">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="tw-map">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 臺灣 Open Data 視覺化">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🗺️</div>
                     <div class="card-content">
-                        <h2><span class="case-tag">案例 6B</span>臺灣 Open Data 視覺化</h2>
+                        <h2><span class="case-tag">案例 6B</span><a class="card-link" href="https://huggingface.co/spaces/cormort/tw_statistic_map" target="_blank" rel="noopener noreferrer">臺灣 Open Data 視覺化</a></h2>
                         <p>上傳具臺灣行政區欄位的資料，一鍵產生互動式統計地圖、排行榜與趨勢圖儀表板。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -970,14 +986,14 @@
                             <span class="update-time">更新: 2026-10-22</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://huggingface.co/spaces/cormort/fund-month-report" data-id="fund-month-report">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="fund-month-report">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 預算執行視覺化儀表板">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📱</div>
                     <div class="card-content">
-                        <h2>預算執行視覺化儀表板</h2>
+                        <h2><a class="card-link" href="https://huggingface.co/spaces/cormort/fund-month-report" target="_blank" rel="noopener noreferrer">預算執行視覺化儀表板</a></h2>
                         <p>根據特種基金會計資料，自動產生管理性報表及視覺化儀表板。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -987,14 +1003,14 @@
                             <span class="update-time">更新: 2026-05-27</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/html_generator/" data-id="html-generator">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="html-generator">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 HTML 產生器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">⚡</div>
                     <div class="card-content">
-                        <h2>HTML 產生器</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/html_generator/" target="_blank" rel="noopener noreferrer">HTML 產生器</a></h2>
                         <p>貼上 HTML 原始碼，即可在線上進行即時修正預覽並下載更新後的檔案。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1004,14 +1020,14 @@
                             <span class="update-time">更新: 2026-01-10</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/local-budget-parser/" data-id="local-budget-parser">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="local-budget-parser">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 地方政府單位預算pdf預算解析器（demo）">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
-                        <h2>地方政府單位預算pdf預算解析器（demo）</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/local-budget-parser/" target="_blank" rel="noopener noreferrer">地方政府單位預算pdf預算解析器（demo）</a></h2>
                         <p>解析地方政府單位預算書pdf檔案，轉換為結構化資料以利後續彙整與查詢。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1021,14 +1037,14 @@
                             <span class="update-time">更新: 2026-07-31</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/unit-budget-parser/" data-id="unit-budget-parser">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="unit-budget-parser">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 中央政府單位預算pdf解析器（demo）">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🏢</div>
                     <div class="card-content">
-                        <h2>中央政府單位預算pdf解析器（demo）</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/unit-budget-parser/" target="_blank" rel="noopener noreferrer">中央政府單位預算pdf解析器（demo）</a></h2>
                         <p>解析中央政府單位預算書pdf內容，抽取科目與金額並輸出結構化表格。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1038,14 +1054,14 @@
                             <span class="update-time">更新: 2026-07-31</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/budget-pdf-parser/" data-id="budget-pdf-parser">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="budget-pdf-parser">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 農業特別收入基金預算PDF解析器（demo）">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📄</div>
                     <div class="card-content">
-                        <h2>農業特別收入基金預算PDF解析器（demo）</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/budget-pdf-parser/" target="_blank" rel="noopener noreferrer">農業特別收入基金預算PDF解析器（demo）</a></h2>
                         <p>直接從農業特別收入基金預算書PDF擷取表格資料，免手動繕打即可取得可分析資料。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1055,14 +1071,14 @@
                             <span class="update-time">更新: 2026-07-31</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/pdf-row-shifter/" data-id="pdf-row-shifter">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="pdf-row-shifter">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 PDF 資料列分頁調整">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📐</div>
                     <div class="card-content">
-                        <h2>PDF 資料列分頁調整</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/pdf-row-shifter/" target="_blank" rel="noopener noreferrer">PDF 資料列分頁調整</a></h2>
                         <p>在瀏覽器裡直接調整 PDF 表格的分頁位置與列高，保留原本的天地線與版面，可直接列印成 PDF。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1072,14 +1088,14 @@
                             <span class="update-time">更新: 2026-08-16</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/ly-delegate/" data-id="ly-delegate">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="ly-delegate">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 週報轉出席人員表">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
-                        <h2>週報轉出席人員表</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/ly-delegate/" target="_blank" rel="noopener noreferrer">週報轉出席人員表</a></h2>
                         <p>上傳立法院會議週報 .doc，自動挑出基金、財團法人與行政法人預算審查、標出可能要出席的法案與報告，下載與國會版同格式的出席人員表。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1089,14 +1105,14 @@
                             <span class="update-time">更新: 2026-12-11</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/ly-resolution-doc/" data-id="ly-resolution-doc">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="ly-resolution-doc">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 立法院決議擷取及 Excel／Word 匯出工具">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📜</div>
                     <div class="card-content">
-                        <h2>立法院決議擷取及 Excel／Word 匯出工具</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/ly-resolution-doc/" target="_blank" rel="noopener noreferrer">立法院決議擷取及 Excel／Word 匯出工具</a></h2>
                         <p>拖入總預算案或附屬單位預算審查總報告 PDF，自動擷取「通過決議 N 項」並逐段對帳，可查詢勾選，依單位預算或附屬單位預算（附表35）決議辦理情形報告表格式，匯出 Excel 或 Word，可依機關／基金或主管分檔。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1106,14 +1122,14 @@
                             <span class="update-time">更新: 2026-12-14</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/xls2spread/" data-id="xls2spread">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="xls2spread">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 Excel 轉對開表">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📊</div>
                     <div class="card-content">
-                        <h2>Excel 轉對開表</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/xls2spread/" target="_blank" rel="noopener noreferrer">Excel 轉對開表</a></h2>
                         <p>把固資成本效益分析表這類 Excel 轉成天地線固定的奇偶頁對開表，可逐列調整列高後直接列印成 PDF。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1123,13 +1139,13 @@
                             <span class="update-time">更新: 2026-08-16</span>
                         </div>
                     </div>
-                </div>
-                <div class="card" data-href="https://cormort.github.io/cb-budget-parser/" data-id="cb-budget-parser">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                </article>
+                <article class="card" data-id="cb-budget-parser">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 中央銀行預算書PDF解析器">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🏦</div>
                     <div class="card-content">
-                        <h2>中央銀行預算書PDF解析器</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/cb-budget-parser/" target="_blank" rel="noopener noreferrer">中央銀行預算書PDF解析器</a></h2>
                         <p>還原中央銀行預算書 PDF 的亂碼文字，抽出各預算表為可篩選、可匯出 xlsx 的表格。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1139,14 +1155,14 @@
                             <span class="update-time">更新: 2026-09-23</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/exam-final-accounts-check/" data-id="exam-final-accounts-check">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="exam-final-accounts-check">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 考選部預決算勾稽工具">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🧮</div>
                     <div class="card-content">
-                        <h2>考選部預決算勾稽工具</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/exam-final-accounts-check/" target="_blank" rel="noopener noreferrer">考選部預決算勾稽工具</a></h2>
                         <p>檢查考選部公務與考選業務基金的決算書、預算書：表內散總與表間勾稽，各表可整列標記驗算、點擊計算機跨表對數，可匯出 xlsx。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1156,14 +1172,14 @@
                             <span class="update-time">更新: 2026-11-07</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/fund-reconciliation/" data-id="fund-reconciliation">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="fund-reconciliation">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 特種基金綜計表勾稽專區">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📘</div>
                     <div class="card-content">
-                        <h2>特種基金綜計表勾稽專區</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/fund-reconciliation/" target="_blank" rel="noopener noreferrer">特種基金綜計表勾稽專區</a></h2>
                         <p>各綜計表間勾稽說明：長期債務舉借及償還綜計表與現金流量表之兩層勾稽架構、長轉短與跨期償還、備註範本及複核清單。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1187,14 +1203,14 @@
                             <span class="update-time">更新: 2026-11-24</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/accounting-report-validator/" data-id="accounting-report-validator">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="accounting-report-validator">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 會計月報電子化檢誤與 XML 轉換工作站">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🧾</div>
                     <div class="card-content">
-                        <h2>會計月報電子化檢誤與 XML 轉換工作站</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/accounting-report-validator/" target="_blank" rel="noopener noreferrer">會計月報電子化檢誤與 XML 轉換工作站</a></h2>
                         <p>專為國興資訊系統產生的作業基金會計月報設計：.xls / .xlsx / .xml 匯入檔檢誤（內建 8 種電子化月報範本），並可將國興報表轉換為 SBA 電子化 Excel、單表匯入 XML 與 API 批次 XML；資料僅於瀏覽器本機處理。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1204,14 +1220,14 @@
                             <span class="update-time">更新: 2026-12-04</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/LawsGraphify/" data-id="lawsgraphify">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="lawsgraphify">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 歲計會計隨身法典（LawsGraphify）">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">⚖️</div>
                     <div class="card-content">
-                        <h2>歲計會計隨身法典（LawsGraphify）</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/LawsGraphify/" target="_blank" rel="noopener noreferrer">歲計會計隨身法典（LawsGraphify）</a></h2>
                         <p>約 110 部主計法規、82 部特種基金收支辦法與 3 部基金法律全文，加上 91 個會計制度、5 千多筆分錄釋例（可依借貸科目搜尋）；關鍵字搜尋、加條號反向查「誰引用這條」、引用關聯圖、條文朗讀與離線使用，可加入手機主畫面。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1221,14 +1237,14 @@
                             <span class="update-time">更新: 2026-11-13</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/jason-ods-decoder/" data-id="jason-ods-decoder">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="jason-ods-decoder">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 捷成公文 ODS 解碼器（非官方）">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📜</div>
                     <div class="card-content">
-                        <h2>捷成公文 ODS 解碼器（非官方）</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/jason-ods-decoder/" target="_blank" rel="noopener noreferrer">捷成公文 ODS 解碼器（非官方）</a></h2>
                         <p>原廠已停產的捷成公文系統 .ods 檔，在瀏覽器裡取出本文另存成 .txt；可整批拖曳資料夾、打包 ZIP 下載。檔案不上傳，執行環境自架在本站、不連外部 CDN。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1237,14 +1253,14 @@
                             <span class="update-time">更新: 2026-11-13</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/pic-calculator/" data-id="pic-calculator">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="pic-calculator">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 圖片計算機：表格辨識與驗算">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">📷</div>
                     <div class="card-content">
-                        <h2>圖片計算機：表格辨識與驗算</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/pic-calculator/" target="_blank" rel="noopener noreferrer">圖片計算機：表格辨識與驗算</a></h2>
                         <p>手機拍一張中文表格，自動辨識成表格後做橫向欄／縱向列加總驗算，標出「合計對不上」的格子。辨識全在瀏覽器完成、不上傳，可安裝成 PWA 離線使用。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1254,14 +1270,14 @@
                             <span class="update-time">更新: 2026-11-13</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="card" data-href="https://cormort.github.io/diffpdf-web/" data-id="diffpdf-web">
-                    <div class="pin-btn" title="釘選此專案">📌</div>
+                <article class="card" data-id="diffpdf-web">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 PDF 比對工具">📌</button>
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🔍</div>
                     <div class="card-content">
-                        <h2>PDF 比對工具</h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/diffpdf-web/" target="_blank" rel="noopener noreferrer">PDF 比對工具</a></h2>
                         <p>在瀏覽器內直接比對兩份 PDF 的差異，可依文字、字元或外觀三種模式檢視。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1271,7 +1287,7 @@
                             <span class="update-time">更新: 2026-09-24</span>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         </main>
 
@@ -1279,13 +1295,14 @@
     <!-- 示範影片彈出視窗 (Video Modal) -->
     <dialog id="qr-dialog">
         <h3 id="qr-title"></h3>
+        <p id="qr-msg" role="status" hidden></p>
         <img id="qr-img" alt="QR Code" title="點擊放大／縮小">
         <a id="qr-url" target="_blank" rel="noopener noreferrer"></a>
         <button id="qr-copy" class="qr-btn" type="button">📋 複製網址</button>
         <button class="qr-btn" type="button" onclick="this.closest('dialog').close()">關閉</button>
     </dialog>
 
-    <div id="video-modal" class="video-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="video-modal" class="video-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
         <div class="video-modal-dialog">
             <div class="video-modal-header">
                 <div class="video-modal-title-wrap">
@@ -1322,7 +1339,18 @@
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
 
+        // localStorage 可能被停用、額滿或資料損壞，讀寫失敗都不能中斷頁面
+        const store = {
+            text(k) { try { return localStorage.getItem(k); } catch { return null; } },
+            json(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
+            set(k, v) { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* 不儲存，功能照常 */ } }
+        };
+
         // --- 課程案例示範影片資料庫 ---
+        // 注意：key／檔名的 4a、4b、6a、6b 與顯示編號相反（歷史命名），以 caseNum 為準：
+        //   case4a_excel_validator = 案例 4B、case4b_budget_opinion = 案例 4A
+        //   case6a_tw_statistic_map = 案例 6B、case6b_time_series_forecast = 案例 6A
+        // 改動卡片、caseVideos 或 repoMap 後請執行 node check.mjs
         const caseVideos = {
             'case1_pdfviewer': {
                 caseNum: '案例 1',
@@ -1684,14 +1712,16 @@
         let currentVideoKey = 'case1_pdfviewer';
 
         function buildPlaylist() {
-            videoPlaylistBar.innerHTML = '';
+            videoPlaylistBar.replaceChildren();
             Object.keys(caseVideos).forEach(key => {
                 const item = caseVideos[key];
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'video-playlist-item ' + (key === currentVideoKey ? 'active' : '');
                 btn.setAttribute('data-key', key);
-                btn.innerHTML = '<span>' + item.caseNum + '</span> ' + item.title;
+                const caseNum = document.createElement('span');
+                caseNum.textContent = item.caseNum;
+                btn.append(caseNum, ' ' + item.title);
                 btn.addEventListener('click', () => {
                     loadVideo(key);
                 });
@@ -1727,9 +1757,15 @@
             });
         }
 
+        const modalBackground = document.querySelectorAll('header, main, footer');
+        let modalOpener = null;
+
         function openVideoModal(key) {
+            modalOpener = document.activeElement;
             loadVideo(key || 'case1_pdfviewer');
             videoModal.classList.add('show');
+            modalBackground.forEach(el => el.inert = true);
+            modalCloseBtn.focus();
             videoModal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
         }
@@ -1739,6 +1775,8 @@
             videoModal.classList.remove('show');
             videoModal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            modalBackground.forEach(el => el.inert = false);
+            modalOpener?.focus({ preventScroll: true });
         }
 
         modalCloseBtn.addEventListener('click', closeVideoModal);
@@ -1787,6 +1825,7 @@
                 'budget-pdf-parser': 'budget-pdf-parser',
                 'pdf-row-shifter': 'pdf-row-shifter',
                 'ly-delegate': 'ly-delegate',
+                'ly-resolution-doc': 'ly-resolution-doc',
                 'xls2spread': 'xls2spread',
                 'diffpdf-web': 'diffpdf-web',
                 'cb-budget-parser': 'cb-budget-parser',
@@ -1795,26 +1834,62 @@
                 'accounting-report-validator': 'accounting-report-validator'
             };
 
-            // QR Code：每張卡片加按鈕（ponytail: 用 CDN 的 qrcode-generator，離線時無法產生）
+            // QR Code：每張卡片加按鈕
             originalCards.forEach(card => {
-                const left = card.querySelector('.card-footer-left');
-                if (!left || !card.dataset.href || card.dataset.href === '#') return;
-                left.insertAdjacentHTML('beforeend', '<button class="qr-btn" type="button" title="顯示此工具的 QR Code">📱 QR Code</button>');
+                const btn = document.createElement('button');
+                btn.className = 'qr-btn';
+                btn.type = 'button';
+                btn.title = '顯示此工具的 QR Code';
+                btn.textContent = '📱 QR Code';
+                card.querySelector('.card-footer-left').append(btn);
             });
             const qrDialog = document.getElementById('qr-dialog');
             const qrImg = document.getElementById('qr-img');
+            const qrUrl = document.getElementById('qr-url');
+            const qrMsg = document.getElementById('qr-msg');
             qrImg.addEventListener('click', () => qrImg.classList.toggle('zoom'));
             qrDialog.addEventListener('click', e => { if (e.target === qrDialog) qrDialog.close(); });
             const qrCopy = document.getElementById('qr-copy');
-            qrCopy.addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('qr-url').href)
-                .then(() => { qrCopy.textContent = '✅ 已複製'; setTimeout(() => qrCopy.textContent = '📋 複製網址', 1500); }));
-            function openQr(url, title) {
-                const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
-                qrImg.src = qr.createDataURL(8, 2);
-                qrImg.classList.remove('zoom');
+            qrCopy.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(qrUrl.href);
+                    qrCopy.textContent = '✅ 已複製';
+                } catch {
+                    qrCopy.textContent = '複製失敗，請手動複製';
+                }
+                setTimeout(() => qrCopy.textContent = '📋 複製網址', 2000);
+            });
+
+            // 第一次點 QR 才載入產生器；失敗時清掉，下次點擊可重試
+            let qrLib = null;
+            function loadQrLib() {
+                return qrLib ??= new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+                    s.onload = resolve;
+                    s.onerror = () => { qrLib = null; s.remove(); reject(new Error('QR 產生器載入失敗')); };
+                    document.head.append(s);
+                });
+            }
+            async function openQr(url, title) {
                 document.getElementById('qr-title').textContent = title;
-                const a = document.getElementById('qr-url'); a.href = url; a.textContent = url;
+                qrUrl.href = url;
+                qrUrl.textContent = url;
+                qrImg.hidden = true;
+                qrImg.classList.remove('zoom');
+                qrMsg.hidden = false;
+                qrMsg.textContent = 'QR Code 產生中…';
                 qrDialog.showModal();
+                try {
+                    await loadQrLib();
+                    if (qrUrl.textContent !== url) return;  // 等待期間已改開別張
+                    const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+                    qrImg.src = qr.createDataURL(8, 2);
+                    qrImg.hidden = false;
+                    qrMsg.hidden = true;
+                } catch {
+                    if (qrUrl.textContent === url) qrMsg.textContent = '無法產生 QR Code（可能離線），請使用下方網址';
+                }
             }
             document.getElementById('site-qr-btn').addEventListener('click', () => openQr('https://cormort.github.io/', document.querySelector('header h1').textContent));
 
@@ -1829,9 +1904,10 @@
                     date: (card.querySelector('.update-time')?.textContent.match(/\d{4}-\d{2}-\d{2}/) || [''])[0]
                 };
             });
-            let pinnedItems = JSON.parse(localStorage.getItem('my_pinned_projects')) || [];
-            let sortBy = localStorage.getItem('my_sort_by') || 'date';
-            let sortOrder = localStorage.getItem('my_sort_order') || 'desc';
+            let pinnedItems = store.json('my_pinned_projects', []);
+            if (!Array.isArray(pinnedItems)) pinnedItems = [];
+            let sortBy = store.text('my_sort_by') === 'score' ? 'score' : 'date';
+            let sortOrder = store.text('my_sort_order') === 'asc' ? 'asc' : 'desc';
 
             const sortTimeBtn = document.getElementById('sort-time-btn');
             const sortScoreBtn = document.getElementById('sort-score-btn');
@@ -1844,21 +1920,21 @@
                     sortBy = 'date';
                     sortOrder = 'desc';
                 }
-                localStorage.setItem('my_sort_by', sortBy);
-                localStorage.setItem('my_sort_order', sortOrder);
+                store.set('my_sort_by', sortBy);
+                store.set('my_sort_order', sortOrder);
                 renderCards();
             }
 
             function handleSortScoreClick() {
                 sortBy = 'score';
-                localStorage.setItem('my_sort_by', sortBy);
+                store.set('my_sort_by', sortBy);
                 renderCards();
             }
 
             if (sortTimeBtn) sortTimeBtn.addEventListener('click', handleSortTimeClick);
             if (sortScoreBtn) sortScoreBtn.addEventListener('click', handleSortScoreClick);
 
-            // 統一事件委託：處理卡片跳轉、釘選與示範影片按鈕
+            // 統一事件委託：處理釘選、QR Code 與示範影片按鈕（開啟工具由卡片內的連結負責）
             container.addEventListener('click', (e) => {
                 const videoBtn = e.target.closest('.video-pill-btn');
                 if (videoBtn) {
@@ -1871,11 +1947,10 @@
                 const qrBtn = e.target.closest('.qr-btn');
                 if (qrBtn) {
                     e.stopPropagation();
-                    const card = qrBtn.closest('.card');
-                    openQr(card.dataset.href, card.querySelector('h2')?.textContent.replace(/^案例 \d+/, '') || '');
+                    const link = qrBtn.closest('.card').querySelector('.card-link');
+                    openQr(link.href, link.textContent);
                     return;
                 }
-                if (e.target.closest('.video-menu')) return;  // 展開／收合影片清單，不開啟工具
                 const pinBtn = e.target.closest('.pin-btn');
                 if (pinBtn) {
                     e.preventDefault();
@@ -1888,22 +1963,33 @@
                         } else {
                             pinnedItems.push(id);
                         }
-                        localStorage.setItem('my_pinned_projects', JSON.stringify(pinnedItems));
+                        store.set('my_pinned_projects', pinnedItems);
                         renderCards();
-                    }
-                    return;
-                }
-                const card = e.target.closest('.card');
-                if (card) {
-                    const href = card.getAttribute('data-href');
-                    if (href && href !== '#') {
-                        window.open(href, '_blank', 'noopener,noreferrer');
                     }
                 }
             });
 
+            // 排序邏輯：有釘選的排前面，其餘依目前選擇的排序方式
+            function compareCards(a, b) {
+                const aIsPinned = pinnedItems.includes(a.id);
+                const bIsPinned = pinnedItems.includes(b.id);
+
+                if (aIsPinned && !bIsPinned) return -1;
+                if (!aIsPinned && bIsPinned) return 1;
+
+                if (sortBy === 'date') {
+                    const cmp = sortOrder === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+                    if (cmp !== 0) return cmp;
+                    return b.score - a.score;
+                }
+                if (a.score !== b.score) return b.score - a.score;
+                return b.date.localeCompare(a.date);
+            }
+
             // 2. 獨立出渲染排序函數，讓釘選或切換排序後即時更新畫面
+            let renderPending = false;  // 背景更新改變了順序，但使用者正在搜尋／篩選，先不重排
             function renderCards() {
+                renderPending = false;
                 const dateLabel = sortOrder === 'asc' ? '🕒 依時間 (舊→新)' : '🕒 依時間排序';
                 if (sortTimeBtn) {
                     sortTimeBtn.textContent = dateLabel;
@@ -1913,40 +1999,18 @@
                     sortScoreBtn.classList.toggle('active', sortBy === 'score');
                 }
 
-                // 排序邏輯：有釘選的排前面，其餘依更新時間新到舊
-                cardDataList.sort((a, b) => {
-                    const aIsPinned = pinnedItems.includes(a.id);
-                    const bIsPinned = pinnedItems.includes(b.id);
+                cardDataList.sort(compareCards);
 
-                    if (aIsPinned && !bIsPinned) return -1;
-                    if (!aIsPinned && bIsPinned) return 1;
-                    
-                    // 若兩者都釘選或都沒釘選，則依目前選擇的排序方式
-                    if (sortBy === 'date') {
-                        const cmp = sortOrder === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
-                        if (cmp !== 0) return cmp;
-                        return b.score - a.score;
-                    }
-                    if (a.score !== b.score) return b.score - a.score;
-                    return b.date.localeCompare(a.date);
-                });
-
-                // 更新 DOM
-                container.innerHTML = '';
+                // 更新 DOM（搬動節點會失去焦點，鍵盤操作時要還原）
+                const focused = document.activeElement;
                 cardDataList.forEach(item => {
-                    const cardElement = item.element;
-                    const pinBtn = cardElement.querySelector('.pin-btn');
-                    
-                    // 根據釘選狀態更新 UI 樣式
-                    if (pinnedItems.includes(item.id)) {
-                        pinBtn.classList.add('active');
-                    } else {
-                        pinBtn.classList.remove('active');
-                    }
-
-                    cardElement.style.opacity = '1';
-                    container.appendChild(cardElement);
+                    const isPinned = pinnedItems.includes(item.id);
+                    const pinBtn = item.element.querySelector('.pin-btn');
+                    pinBtn.classList.toggle('active', isPinned);
+                    pinBtn.setAttribute('aria-pressed', isPinned);
                 });
+                container.replaceChildren(...cardDataList.map(item => item.element));
+                if (container.contains(focused)) focused.focus({ preventScroll: true });
                 applyFilter();
             }
 
@@ -1956,6 +2020,7 @@
             let activeTag = '';
             function applyFilter() {
                 const q = searchInput.value.trim().toLowerCase();
+                if (renderPending && !q && !activeTag) return renderCards();
                 let shown = 0;
                 cardDataList.forEach(item => {
                     const el = item.element;
@@ -1967,6 +2032,12 @@
                 });
                 document.getElementById('no-result').hidden = shown > 0;
             }
+            function setActiveChip(active) {
+                chips.forEach(c => {
+                    c.classList.toggle('active', c === active);
+                    c.setAttribute('aria-pressed', c === active);
+                });
+            }
             searchInput.addEventListener('input', applyFilter);
             chips.forEach(chip => chip.addEventListener('click', () => {
                 const tag = chip.dataset.tag;
@@ -1974,58 +2045,69 @@
                     // 按第 2 下解除篩選，切換回全部
                     activeTag = '';
                     const allChip = Array.from(chips).find(c => c.dataset.tag === '');
-                    chips.forEach(c => c.classList.toggle('active', c === allChip));
+                    setActiveChip(allChip);
                 } else {
-                    chips.forEach(c => c.classList.toggle('active', c === chip));
+                    setActiveChip(chip);
                     activeTag = tag;
                 }
                 applyFilter();
             }));
 
-            // 立即執行初始渲染（0 秒載入，新專案立即排在最前！）
+            // 3. GitHub 星數與最後推送日：先用快取，過期的才在背景平行更新
+            const STATS_KEY = 'my_repo_stats';
+            const STATS_TTL = 6 * 60 * 60 * 1000;
+            const stats = { ...store.json(STATS_KEY, {}) };  // { repo: { stars, pushed, ts } }
+
+            function showStats(item) {
+                const badge = item.element.querySelector('.click-badge');
+                const repo = repoMap[item.id];
+                if (!repo) {
+                    item.score = -1;
+                    badge.textContent = '🚀 HF 專案';
+                    return;
+                }
+                const s = stats[repo];
+                badge.hidden = !s;  // 從未抓到過就不顯示徽章
+                if (!s) return;
+                item.score = s.stars;
+                badge.textContent = `⭐ ${s.stars}`;
+                // 卡片日期改用 GitHub 最後推送日（台灣時間），寫死的日期只當離線備援
+                if (s.pushed > item.date) {
+                    item.date = s.pushed;
+                    item.element.querySelector('.update-time').textContent = `更新: ${s.pushed}`;
+                }
+            }
+
+            async function fetchStats(item) {
+                const repo = repoMap[item.id];
+                const res = await fetch(`https://api.github.com/repos/${githubUser}/${repo}`, { signal: AbortSignal.timeout(10000) });
+                if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+                const data = await res.json();
+                stats[repo] = {
+                    stars: data.stargazers_count,
+                    pushed: new Date(data.pushed_at).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }),
+                    ts: Date.now()
+                };
+                showStats(item);
+            }
+
+            // 立即執行初始渲染（含快取的星數與日期，不等網路）
+            cardDataList.forEach(showStats);
             renderCards();
 
-            // 3. 背景非同步抓取 GitHub 星數資料（不阻塞頁面與排序）
-            (async () => {
-                for (let item of cardDataList) {
-                    const id = item.id;
-                    const repoName = repoMap[id];
-                    let popularityScore = 0;
-                    let displayCount = "N/A";
-
-                    if (repoName) {
-                        try {
-                            const response = await fetch(`https://api.github.com/repos/${githubUser}/${repoName}`);
-                            if (response.ok) {
-                                const data = await response.json();
-                                popularityScore = data.stargazers_count + data.watchers_count;
-                                displayCount = popularityScore.toString();
-                                // 卡片日期改用 GitHub 最後推送日（台灣時間），寫死的日期只當離線備援
-                                const pushed = new Date(data.pushed_at).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
-                                const timeEl = item.element.querySelector('.update-time');
-                                if (timeEl && pushed > item.date) { item.date = pushed; timeEl.textContent = `更新: ${pushed}`; }
-                            } else {
-                                displayCount = "-";
-                            }
-                        } catch (error) {
-                            displayCount = "Err";
-                        }
-                    } else {
-                        popularityScore = -1;
-                        displayCount = "HF 專案";
-                    }
-
-                    item.score = popularityScore;
-                    const badgeText = repoName ? `⭐ ${displayCount}` : `🚀 ${displayCount}`;
-                    const badge = item.element.querySelector('.click-badge');
-                    if (badge) badge.innerHTML = badgeText;
-                }
-
-                // 背景抓完星數與更新日後自動刷新一次排序
-                if (sortBy === 'score' || sortBy === 'date') {
-                    renderCards();
-                }
-            })();
+            const stale = cardDataList.filter(item => {
+                const repo = repoMap[item.id];
+                return repo && !(Date.now() - stats[repo]?.ts < STATS_TTL);
+            });
+            Promise.allSettled(stale.map(fetchStats)).then(results => {
+                if (!results.some(r => r.status === 'fulfilled')) return;  // 全部失敗：沿用舊快取
+                store.set(STATS_KEY, stats);
+                // 順序真的變了才重排；使用者正在搜尋或篩選就等清除條件後再排
+                const changed = [...cardDataList].sort(compareCards).some((item, i) => item !== cardDataList[i]);
+                if (!changed) return;
+                if (searchInput.value.trim() || activeTag) renderPending = true;
+                else renderCards();
+            });
         });
     </script>
     <div id="update-banner" hidden>
