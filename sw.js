@@ -1,5 +1,5 @@
 // 每次發布新版請修改 VERSION，瀏覽器偵測到 sw.js 變動才會通知使用者更新
-const VERSION = '2026-12-15-2';
+const VERSION = '2026-12-15-3';
 const CACHE = `portal-${VERSION}`;
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
@@ -8,8 +8,9 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
+    // 同網域的其他工具共用快取空間，只清入口站自己的舊版
     e.waitUntil(caches.keys().then(keys =>
-        Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+        Promise.all(keys.filter(k => k.startsWith('portal-') && k !== CACHE).map(k => caches.delete(k)))
     ).then(() => self.clients.claim()));
 });
 
