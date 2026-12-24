@@ -604,6 +604,7 @@
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
             aspect-ratio: 16 / 9;
             width: 100%;
+            min-height: 160px;
         }
 
         .video-player-wrapper video {
@@ -840,7 +841,7 @@
                     <div class="card-icon">📖</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/fund-financial-statement/" target="_blank" rel="noopener noreferrer">財務資訊價值推進器</a></h2>
-                        <p>上傳特種基金10年度JSON檔案，產生視覺化圖表及簡易查詢功能。</p>
+                        <p>上傳特種基金10年度JSON檔案或10年表PDF，產生視覺化圖表及簡易查詢功能。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
                                 <span class="card-tag tag-viz">視覺化分析</span>
@@ -857,7 +858,7 @@
                     <div class="card-icon">🧠</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://huggingface.co/spaces/cormort/fund-law-api" target="_blank" rel="noopener noreferrer">法規資料庫 API</a></h2>
-                        <p>基於 Hugging Face 的法規檢索與問答服務 API 介面，支援智能語意搜尋。</p>
+                        <p>基於 Hugging Face 的法規檢索與問答服務 API 介面，支援跨基金關鍵字搜尋。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
                                 <span class="card-tag tag-api">AI & API</span>
@@ -1096,7 +1097,7 @@
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/ly-delegate/" target="_blank" rel="noopener noreferrer">週報轉出席人員表</a></h2>
-                        <p>上傳立法院會議週報 .doc，自動挑出基金、財團法人與行政法人預算審查、標出可能要出席的法案與報告，下載與國會版同格式的出席人員表。</p>
+                        <p>上傳立法院會議週報 .doc／.docx，自動挑出基金、財團法人與行政法人預算審查、標出可能要出席的法案與報告，下載與國會版同格式的出席人員表。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
                                 <span class="card-tag tag-excel">Excel / 文件</span>
@@ -1179,7 +1180,7 @@
                     <div class="click-badge">載入中...</div>
                     <div class="card-icon">🧮</div>
                     <div class="card-content">
-                        <h2><a class="card-link" href="https://cormort.github.io/exam-final-accounts-check/" target="_blank" rel="noopener noreferrer">考選部預決算勾稽工具</a></h2>
+                        <h2><a class="card-link" href="https://cormort.github.io/exam-final-accounts-check/#check" target="_blank" rel="noopener noreferrer">考選部預決算勾稽工具</a></h2>
                         <p>檢查考選部公務與考選業務基金的決算書、預算書：表內散總與表間勾稽，各表可整列標記驗算、點擊計算機跨表對數，可匯出 xlsx。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
@@ -1245,7 +1246,7 @@
                     <div class="card-icon">⚖️</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/LawsGraphify/" target="_blank" rel="noopener noreferrer">歲計會計隨身法典（LawsGraphify）</a></h2>
-                        <p>約 110 部主計法規、82 部特種基金收支辦法與 3 部基金法律全文，加上 91 個會計制度、5 千多筆分錄釋例（可依借貸科目搜尋）；關鍵字搜尋、加條號反向查「誰引用這條」、引用關聯圖、條文朗讀與離線使用，可加入手機主畫面。</p>
+                        <p>約 140 部主計法規、89 部特種基金收支保管規定（含法律直接規範的基金）全文，加上 91 個會計制度、5 千多筆分錄釋例（可依借貸科目搜尋）；關鍵字搜尋、加條號反向查「誰引用這條」、引用關聯圖、條文朗讀與離線使用，可加入手機主畫面。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
                                 <span class="card-tag tag-system">系統平台</span>
@@ -1400,7 +1401,7 @@
                 caseNum: '案例 3B',
                 title: 'XLSX 合併工具',
                 subtitle: '相同版型、依儲存格位置批次大批量加總',
-                desc: '以 12 份虛構示範摘要表為例，自動偵測資料範圍並依位置加總；工具主動提示數字帶小數、可能單位不一致的檔案。',
+                desc: '以 12 份虛構示範摘要表為例，自動偵測資料範圍並依位置加總；工具主動提示數字帶小數、可能單位不一致的檔案。影片錄製後更新：總表預設不顯示「合計」列（含父子科目時會重複計算），需要時請勾選「顯示合計列」。',
                 file: 'https://cormort.github.io/multi-xlsx_merge/videos/intro.mp4',
                 url: 'https://cormort.github.io/multi-xlsx_merge/',
                 cardId: 'multi-xlsx-merge'
@@ -1409,7 +1410,7 @@
                 caseNum: '案例 4B',
                 title: 'Excel 驗算神器',
                 subtitle: '試算表欄列合計加總勾稽自動檢誤',
-                desc: '快速橫向驗算 4 個合計錯誤，縱向自動抓出總計漏加列，大幅節省人工查核時間。',
+                desc: '以範例報表示範縱向、橫向合計驗算：找出 3 個合計錯誤，並提示 1 個存成文字、不會被加總的數字，大幅節省人工查核時間。',
                 file: 'https://cormort.github.io/excel-validator/videos/intro.mp4',
                 url: 'https://cormort.github.io/excel-validator/',
                 cardId: 'excel-validator'
@@ -1427,7 +1428,7 @@
                 caseNum: '案例 5',
                 title: '資料分析與轉換儀表板',
                 subtitle: 'JSON / XML 展平、篩選與 OpenData API 分頁檢誤',
-                desc: '即時檢驗 API 分頁回應（警示只回傳第 1 頁），並將深層巢狀欄位自動展平為可篩選、匯出之結構化表格。',
+                desc: '即時檢驗 API 分頁回應（警示只回傳第 1 頁），並將深層巢狀欄位自動展平為可篩選、匯出之結構化表格。影片錄製後更新：只取得部分筆數時，工具會直接顯示警告；公用代理改為預設關閉，直連失敗時再勾選。',
                 file: 'https://cormort.github.io/json_xml_reader/videos/intro.mp4',
                 url: 'https://cormort.github.io/json_xml_reader/',
                 cardId: 'json-xml-reader'
@@ -1436,7 +1437,7 @@
                 caseNum: '案例 6B',
                 title: '臺灣 Open Data 視覺化',
                 subtitle: '縣市地圖、排行榜與趨勢圖儀表板',
-                desc: '上傳長表資料自動識別縣市別並在地圖呈現；警示比率型指標不應逕行加總，應改採加權平均或個別檢視。',
+                desc: '上傳長表資料自動識別縣市別並在地圖呈現；警示比率型指標不應逕行加總，應改採加權平均或個別檢視。影片錄製後更新：「台中」等簡稱會自動對應到縣市，比率型指標預設改取平均，影片中對不到地圖、把比率加總的情形已修正。',
                 file: 'videos/case6a_tw_statistic_map.mp4',
                 url: 'https://huggingface.co/spaces/cormort/tw_statistic_map',
                 cardId: 'tw-map'
@@ -1445,7 +1446,7 @@
                 caseNum: '案例 6A',
                 title: '時間序列預測',
                 subtitle: '民國年自動轉換、演算法未來趨勢模擬',
-                desc: '自動相容「105年」「民國105年」等公務表頭格式，運用四種時序演算法即時推估未來數值走勢。',
+                desc: '自動相容「105年」「民國105年」等公務表頭格式，運用四種時序演算法即時推估未來數值走勢。影片錄製後更新：影片中「105年」表頭讀錯的問題已修正，不必再改成純數字。',
                 file: 'videos/case6b_time_series_forecast.mp4',
                 url: 'https://huggingface.co/spaces/cormort/time-series-forecast',
                 cardId: 'time-series'
@@ -1481,7 +1482,7 @@
                 caseNum: '工具介紹',
                 title: '財務資訊價值推進器',
                 subtitle: '特種基金近 10 年財務資料：概況、10 年表、趨勢圖、管理性報表（約 2 分鐘，含語音旁白）',
-                desc: '以虛構的 18 個基金、106–115 年度資料示範：基金別概況卡、單一基金 10 年表與趨勢圖、「連續 3 年短絀」管理性報表，以及跨年度自訂查詢與匯出。',
+                desc: '以虛構的 18 個基金、106–115 年度資料示範：基金別概況卡、單一基金 10 年表與趨勢圖、「連續 3 年短絀」管理性報表，以及跨年度自訂查詢與匯出。影片錄製後更新：自訂查詢的「小於 0」請改選「小於（億元）」、門檻填 0；也可匯入 10 年表 PDF。',
                 file: 'https://cormort.github.io/fund-financial-statement/videos/intro.mp4',
                 url: 'https://cormort.github.io/fund-financial-statement/',
                 cardId: 'fund-financial'
@@ -1535,7 +1536,7 @@
                 caseNum: '工具介紹',
                 title: '立法院決議擷取及 Excel／Word 匯出工具',
                 subtitle: '拖進審查總報告或按範例試用、擷取對帳、查詢勾選、下載單位預算或附表35 報告表、產生三讀大表（約 3 分鐘，含語音旁白）',
-                desc: '以 115 年度總預算案審查總報告第 2～7 冊示範：一次選多份合併擷取「本項通過決議 N 項」並逐段對帳、依關鍵字與主管查詢勾選、依機關分檔下載 Excel；再按「範例：附屬單位預算」載入 114 年度附屬單位預算審查總報告（下冊），書表格式自動切換為附表35 並下載 Word；最後切到「三讀大表」分頁，載入 115 年度附屬單位預算審查總報告 6 個委員會分冊，產生非營業、營業三讀大表，並比對人工表。',
+                desc: '以 115 年度總預算案審查總報告第 2～7 冊示範：一次選多份合併擷取「本項通過決議 N 項」並逐段對帳、依關鍵字與主管查詢勾選、依機關分檔下載 Excel；再按「範例：附屬單位預算」載入 114 年度附屬單位預算審查總報告（下冊），書表格式自動切換為附表35 並下載 Word；最後切到「三讀大表」分頁，載入 115 年度附屬單位預算審查總報告 6 個委員會分冊，產生非營業、營業三讀大表，並比對人工表。影片錄製後更新：「範例：單位預算」只載入第三冊（551 項），要得到影片中的 4,811 項請自行拖入第 2～7 冊。',
                 file: 'https://cormort.github.io/ly-resolution-doc/videos/intro.mp4',
                 url: 'https://cormort.github.io/ly-resolution-doc/',
                 cardId: 'ly-resolution-doc'
@@ -1553,7 +1554,7 @@
                 caseNum: '工具介紹',
                 title: '週報轉出席人員表',
                 subtitle: '拖進週報、對帳與未列入清單檢誤、排序、下載國會版／長官版（約 2 分鐘，含語音旁白）',
-                desc: '以第11屆第6會期會議週報（2026.11.30～12.4）示範：基金與財團法人預算列、可能要出席的黃底待確認列、案由對帳與表格右邊的未列入清單（含「預算」黃底）查詢、依日期／委員會／召委排序，再下載國會版或本處代表留白的長官版 .doc。',
+                desc: '以第11屆第6會期會議週報（2026.11.30～12.4）示範：基金與財團法人預算列、可能要出席的黃底待確認列、案由對帳與表格右邊的未列入清單（含「預算」黃底）查詢、依日期／委員會／召委排序，再下載國會版或本處代表留白的長官版 .doc。影片錄製後更新：案由判讀規則調整，同一份週報現為 76 項（影片為 77 項）；也可拖入 .docx。',
                 file: 'https://cormort.github.io/ly-delegate/videos/intro.mp4',
                 url: 'https://cormort.github.io/ly-delegate/',
                 cardId: 'ly-delegate'
@@ -1598,7 +1599,7 @@
                 caseNum: '工具介紹',
                 title: '主要表綜計表檢誤（PDF）',
                 subtitle: '綜計表勾稽專區 › 非營業特種基金（約 2 分鐘，含語音旁白）',
-                desc: '以 116 年度作業基金、特別收入基金主要表 PDF（55 個檔案、157 張報表）示範：依頁首自動判斷報表、驗算合計／百分比／比較增減、只傳單位表時自動彙編依科目、業務別、主管別綜計表，尾差標示與匯出 Excel。',
+                desc: '以 116 年度作業基金、特別收入基金主要表 PDF（55 個檔案、157 張報表）示範：依頁首自動判斷報表、驗算合計／百分比／比較增減、只傳單位表時自動彙編依科目、業務別、主管別綜計表，尾差標示與匯出 Excel。影片錄製後更新：作業基金收支餘絀表加列業務總收入、業務總支出，由 33 列變為 35 列。',
                 file: 'https://cormort.github.io/fund-reconciliation/videos/pdf_statements_check.mp4',
                 url: 'https://cormort.github.io/fund-reconciliation/statements-check.html',
                 cardId: 'fund-reconciliation'
@@ -1670,7 +1671,7 @@
                 caseNum: '工具介紹',
                 title: '圖片計算機：表格辨識與驗算',
                 subtitle: '拍一張表格自動辨識、加總驗算（約 2 分 25 秒，含語音旁白）',
-                desc: '以虛構的經費執行明細表示範：自動框出表格與辨識、小計不符與乘法驗算找出打錯的印刷費並一鍵修正、虛線與低信心標示、點格加總；文字金額模式抓出審查意見的金額並加減、關鍵字篩選，以及文字辨識與離線使用。',
+                desc: '以虛構的經費執行明細表示範：自動框出表格與辨識、小計不符與乘法驗算找出打錯的印刷費並一鍵修正、虛線與低信心標示、點格加總；文字金額模式抓出審查意見的金額並加減、關鍵字篩選，以及文字辨識與離線使用。影片錄製後更新：預設改用快速模型，可在「設定」改回標準模型；也可匯入 Word 檔。',
                 file: 'https://cormort.github.io/pic-calculator/videos/intro.mp4',
                 url: 'https://cormort.github.io/pic-calculator/',
                 cardId: 'pic-calculator'
@@ -1699,7 +1700,7 @@
                 subtitle: '檢查決算書、預算書的表內散總合計與表間勾稽（約 2 分鐘，含語音旁白）',
                 desc: '以 112 年度決算書示範：驗算總覽、只看不符、各表頁籤、整列標記驗算、點擊計算機跨表對數、兩本對照，最後匯出 xlsx。',
                 file: 'https://cormort.github.io/exam-final-accounts-check/videos/intro.mp4',
-                url: 'https://cormort.github.io/exam-final-accounts-check/',
+                url: 'https://cormort.github.io/exam-final-accounts-check/#check',
                 cardId: 'exam-final-accounts-check'
             },
             'tool_accounting_report_validator': {
