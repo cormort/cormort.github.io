@@ -88,7 +88,7 @@
 
         header {
             text-align: center;
-            padding: 5rem 0 3rem;
+            padding: 2.5rem 0 1.5rem;
         }
 
         .header-content h1 {
@@ -120,45 +120,121 @@
             cursor: pointer;
         }
 
+        .filter-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 0.75rem 0 0.65rem;
+            margin-bottom: 1rem;
+            background: rgba(237, 242, 235, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(169, 186, 157, 0.25);
+        }
+
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.45rem;
             justify-content: center;
-            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            justify-content: center;
+            align-items: center;
         }
 
         #project-search {
-            flex: 1 1 240px;
-            max-width: 360px;
-            padding: 0.5rem 1rem;
-            border: 1px solid rgba(0,0,0,0.1);
+            flex: 1 1 220px;
+            max-width: 300px;
+            padding: 0.45rem 0.95rem;
+            border: 1px solid rgba(0,0,0,0.12);
             border-radius: 999px;
-            background: var(--card-bg);
-            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.85);
+            font-size: 0.92rem;
         }
 
         .filter-chip {
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 0.85rem;
             border: 1px solid rgba(0,0,0,0.1);
             border-radius: 999px;
-            background: var(--card-bg);
+            background: rgba(255, 255, 255, 0.75);
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: rgba(37, 99, 235, 0.35);
+            color: var(--text-main);
+        }
+
+        .filter-chip.active {
+            background: #334155;
+            border-color: #334155;
+            color: #fff;
+        }
+
+        .chip-count {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.05rem 0.4rem;
+            border-radius: 999px;
+            background: rgba(100, 116, 139, 0.14);
+            color: inherit;
+        }
+
+        .filter-chip.active .chip-count {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .filter-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.65rem;
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        #clear-filter-btn {
+            padding: 0.15rem 0.6rem;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #475569;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
         }
 
-        .filter-chip.active {
-            background: var(--text-muted);
-            color: #fff;
+        #clear-filter-btn:hover {
+            background: #fff;
+            border-color: #2563eb;
+            color: #2563eb;
         }
+
+        #clear-filter-btn[hidden] { display: none; }
 
         .card[hidden] { display: none; }
 
         #no-result {
             text-align: center;
             color: var(--text-muted);
+            padding: 2rem 0;
         }
 
         .grid-container {
@@ -192,9 +268,9 @@
 
         /* 預留空間給左上角釘選、右上角徽章 */
         .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            margin-top: 1rem; /* 避免與圖示重疊 */
+            font-size: 2.15rem;
+            margin-bottom: 0.55rem;
+            margin-top: 1.2rem; /* 避免與圖示重疊 */
             transition: transform var(--transition-speed) ease;
         }
 
@@ -209,24 +285,37 @@
         }
 
         .card-content h2 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.45rem;
             color: var(--text-main);
         }
 
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 0.65rem;
+        }
+
         .card-content p {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            flex: 1;
+            margin-bottom: 1.1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.5rem;
             margin-top: auto;
+            padding-top: 0.65rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
         }
 
         .card-tag {
@@ -239,7 +328,8 @@
         }
 
         .tag-api { background-color: #f3e8ff; color: #7e22ce; }
-        .tag-system { background-color: #dcfce3; color: #15803d; }
+        .tag-law { background-color: #dcfce3; color: #15803d; }
+        .tag-check { background-color: #ccfbf1; color: #0f766e; }
         .tag-parser { background-color: #ffedd5; color: #c2410c; }
         .tag-pdf { background-color: #fee2e2; color: #b91c1c; }
         .tag-excel { background-color: #e0f2fe; color: #0369a1; }
@@ -345,7 +435,19 @@
         }
 
         @media (max-width: 640px) {
-            .header-content h1 { font-size: 2rem; }
+            header { padding: 1.75rem 0 1rem; }
+            .header-content h1 { font-size: 1.75rem; }
+            .filter-bar { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+            #project-search { flex: none; max-width: none; width: 100%; }
+            .filter-chips {
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.25rem;
+                scrollbar-width: none;
+            }
+            .filter-chips::-webkit-scrollbar { display: none; }
             .grid-container { grid-template-columns: 1fr; }
         }
 
@@ -769,17 +871,26 @@
         </header>
 
         <main>
-            <div class="filter-bar">
-                <input id="project-search" type="search" aria-label="搜尋專案" placeholder="🔍 搜尋專案名稱或說明…">
-                <button class="filter-chip active" type="button" aria-pressed="true" data-tag="">全部</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-parser">預算解析</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-pdf">PDF 工具</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-excel">Excel / 文件</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-viz">視覺化分析</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-system">系統平台</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-api">AI & API</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-demo">🎬 課程案例示範</button>
-                <button class="filter-chip" type="button" aria-pressed="false" data-tag="pinned">📌 已釘選</button>
+            <div class="filter-sticky">
+                <div class="filter-bar">
+                    <input id="project-search" type="search" aria-label="搜尋專案" placeholder="🔍 搜尋專案名稱或說明…">
+                    <div class="filter-chips" role="group" aria-label="分類篩選">
+                        <button class="filter-chip active" type="button" aria-pressed="true" data-tag="">全部</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-parser">預算解析</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-check">檢誤 / 勾稽</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-pdf">PDF / 公文處理</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-excel">Excel / 文件整併</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-viz">視覺化分析</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-law">法規 / 知識庫</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-api">資料 / API</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="tag-demo">🎬 課程案例示範</button>
+                        <button class="filter-chip" type="button" aria-pressed="false" data-tag="pinned">📌 已釘選</button>
+                    </div>
+                </div>
+                <div class="filter-meta">
+                    <span id="result-status" aria-live="polite"></span>
+                    <button id="clear-filter-btn" type="button" hidden>清除篩選</button>
+                </div>
             </div>
             <p id="no-result" hidden>找不到符合的專案</p>
             <div class="grid-container" id="card-container">
@@ -789,10 +900,12 @@
                     <div class="card-icon">📖</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/word-table-extractor/" target="_blank" rel="noopener noreferrer">Docx表格提取合併器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-excel">Excel / 文件整併</span>
+                        </div>
                         <p>上傳多個Docx檔案，提取表格進行合併。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_word_table_extractor" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-05-20</span>
@@ -806,10 +919,12 @@
                     <div class="card-icon">📖</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 1</span><a class="card-link" href="https://cormort.github.io/pdfviewer_v2/" target="_blank" rel="noopener noreferrer">模擬題、說帖查找神器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-pdf tag-demo">PDF / 公文處理</span>
+                        </div>
                         <p>上傳多個 PDF 檔案，跨檔查找特定關鍵字的頁面，加速資料盤點與重要條文比對。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-pdf tag-demo">PDF 工具</span>
                                 <button class="video-pill-btn" type="button" data-video="case1_pdfviewer" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -823,10 +938,13 @@
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 2</span><a class="card-link" href="https://cormort.github.io/subunit-budget-tool/" target="_blank" rel="noopener noreferrer">基金資料庫與分析說明產生器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-parser tag-demo">預算解析</span>
+                            <span class="card-tag tag-law">法規 / 知識庫</span>
+                        </div>
                         <p>內建主計總處 110–116 年度非營業特種基金分析說明資料庫，開啟即可依年度、基金、標題或關鍵字查詢；也能匯入自己的 docx 合併。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser tag-demo">預算解析</span>
                                 <button class="video-pill-btn" type="button" data-video="case2_subunit_budget" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-11-24</span>
@@ -841,10 +959,12 @@
                     <div class="card-icon">📖</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/fund-financial-statement/" target="_blank" rel="noopener noreferrer">財務資訊價值推進器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-viz">視覺化分析</span>
+                        </div>
                         <p>上傳特種基金10年度JSON檔案或10年表PDF，產生視覺化圖表及簡易查詢功能。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-viz">視覺化分析</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_fund_financial" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-05-25</span>
@@ -858,10 +978,13 @@
                     <div class="card-icon">🧠</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://huggingface.co/spaces/cormort/fund-law-api" target="_blank" rel="noopener noreferrer">法規資料庫 API</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-law">法規 / 知識庫</span>
+                            <span class="card-tag tag-api">資料 / API</span>
+                        </div>
                         <p>基於 Hugging Face 的法規檢索與問答服務 API 介面，支援跨基金關鍵字搜尋。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-api">AI & API</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_fund_law_api" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-04-15</span>
@@ -875,10 +998,12 @@
                     <div class="card-icon">📊</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 3A</span><a class="card-link" href="https://cormort.github.io/excel_merge/" target="_blank" rel="noopener noreferrer">Excel貼表神器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-excel tag-demo">Excel / 文件整併</span>
+                        </div>
                         <p>一次匯入大量excel檔案，選擇指定工作表貼上，節省重複開啟檔案複製貼上作業，適用於相同欄位調查表。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel tag-demo">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="case3a_excel_merge" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -892,10 +1017,12 @@
                     <div class="card-icon">📑</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 3B</span><a class="card-link" href="https://cormort.github.io/multi-xlsx_merge/" target="_blank" rel="noopener noreferrer">XLSX合併工具</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-excel tag-demo">Excel / 文件整併</span>
+                        </div>
                         <p>用於批次、大批量合併多個版型(欄及列需完全相同) Excel 試算表，依儲存格位置自動化整併加總。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel tag-demo">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="case3b_multi_xlsx_merge" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -909,10 +1036,12 @@
                     <div class="card-icon">📋</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 4A</span><a class="card-link" href="https://cormort.github.io/budget-opinion-reviewer/" target="_blank" rel="noopener noreferrer">預算審查意見檢誤系統(含docx金額驗算)</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-check tag-demo">檢誤 / 勾稽</span>
+                        </div>
                         <p>自動判定並過濾預算意見文字，高亮潛在錯誤，並由 docx 抽取文字金額驗算品管。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-system tag-demo">系統平台</span>
                                 <button class="video-pill-btn" type="button" data-video="case4b_budget_opinion" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -926,10 +1055,13 @@
                     <div class="card-icon">✅</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 4B</span><a class="card-link" href="https://cormort.github.io/excel-validator/" target="_blank" rel="noopener noreferrer">Excel驗算神器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-check tag-demo">檢誤 / 勾稽</span>
+                            <span class="card-tag tag-excel">Excel / 文件整併</span>
+                        </div>
                         <p>快速驗算excel欄、列合計數正確性，支援跳欄、列或連續選取，秒抓算術與加總錯誤。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel tag-demo">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="case4a_excel_validator" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -943,10 +1075,13 @@
                     <div class="card-icon">⚡</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 5</span><a class="card-link" href="https://cormort.github.io/json_xml_reader/" target="_blank" rel="noopener noreferrer">資料分析與轉換儀表板</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-api tag-demo">資料 / API</span>
+                            <span class="card-tag tag-viz">視覺化分析</span>
+                        </div>
                         <p>解析複雜 JSON/XML 及 OpenData API 回應，自動偵測分頁未完全並將巢狀欄位扁平化匯出。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel tag-demo">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="case5_json_xml_reader" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -961,10 +1096,12 @@
                     <div class="card-icon">📈</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 6A</span><a class="card-link" href="https://huggingface.co/spaces/cormort/time-series-forecast" target="_blank" rel="noopener noreferrer">時間序列預測</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-viz tag-demo">視覺化分析</span>
+                        </div>
                         <p>根據歷史資料，自動辨識民國年表頭，透過演算法產生各種預測數據並繪製未來趨勢圖。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-viz tag-demo">視覺化分析</span>
                                 <button class="video-pill-btn" type="button" data-video="case6b_time_series_forecast" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -978,10 +1115,12 @@
                     <div class="card-icon">🗺️</div>
                     <div class="card-content">
                         <h2><span class="case-tag">案例 6B</span><a class="card-link" href="https://huggingface.co/spaces/cormort/tw_statistic_map" target="_blank" rel="noopener noreferrer">臺灣 Open Data 視覺化</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-viz tag-demo">視覺化分析</span>
+                        </div>
                         <p>上傳具臺灣行政區欄位的資料，一鍵產生互動式統計地圖、排行榜與趨勢圖儀表板。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-viz tag-demo">視覺化分析</span>
                                 <button class="video-pill-btn" type="button" data-video="case6a_tw_statistic_map" title="觀看操作示範影片">🎬 示範影片</button>
                             </div>
                             <span class="update-time">更新: 2026-10-22</span>
@@ -995,10 +1134,12 @@
                     <div class="card-icon">📱</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://huggingface.co/spaces/cormort/fund-month-report" target="_blank" rel="noopener noreferrer">預算執行視覺化儀表板</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-viz">視覺化分析</span>
+                        </div>
                         <p>根據特種基金會計資料，自動產生管理性報表及視覺化儀表板。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-viz">視覺化分析</span>
                                 <button class="video-pill-btn" type="button" data-video="fund_month_report_intro" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-05-27</span>
@@ -1012,10 +1153,12 @@
                     <div class="card-icon">⚡</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/html_generator/" target="_blank" rel="noopener noreferrer">HTML 產生器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-api">資料 / API</span>
+                        </div>
                         <p>貼上 HTML 原始碼，即可在線上進行即時修正預覽並下載更新後的檔案。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_html_generator" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-01-10</span>
@@ -1029,10 +1172,13 @@
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/local-budget-parser/" target="_blank" rel="noopener noreferrer">地方政府單位預算pdf預算解析器（demo）</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-parser">預算解析</span>
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>解析地方政府單位預算書pdf檔案，轉換為結構化資料以利後續彙整與查詢。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser">預算解析</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_local_budget_parser" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-07-31</span>
@@ -1046,10 +1192,13 @@
                     <div class="card-icon">🏢</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/unit-budget-parser/" target="_blank" rel="noopener noreferrer">中央政府單位預算pdf解析器（demo）</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-parser">預算解析</span>
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>解析中央政府單位預算書pdf內容，抽取科目與金額並輸出結構化表格。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser">預算解析</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_unit_budget_parser" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-07-31</span>
@@ -1063,10 +1212,13 @@
                     <div class="card-icon">📄</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/budget-pdf-parser/" target="_blank" rel="noopener noreferrer">農業特別收入基金預算PDF解析器（demo）</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-parser">預算解析</span>
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>直接從農業特別收入基金預算書PDF擷取表格資料，免手動繕打即可取得可分析資料。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser">預算解析</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_budget_pdf_parser" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-07-31</span>
@@ -1080,10 +1232,12 @@
                     <div class="card-icon">📐</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/pdf-row-shifter/" target="_blank" rel="noopener noreferrer">PDF 資料列分頁調整</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>在瀏覽器裡直接調整 PDF 表格的分頁位置與列高，保留原本的天地線與版面，可直接列印成 PDF。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-pdf">PDF 工具</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_pdf_row_shifter" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-08-16</span>
@@ -1097,10 +1251,12 @@
                     <div class="card-icon">🏛️</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/ly-delegate/" target="_blank" rel="noopener noreferrer">週報轉出席人員表</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-excel">Excel / 文件整併</span>
+                        </div>
                         <p>上傳立法院會議週報 .doc／.docx，自動挑出基金、財團法人與行政法人預算審查、標出可能要出席的法案與報告，下載與國會版同格式的出席人員表。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_ly_delegate" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-12-11</span>
@@ -1114,10 +1270,12 @@
                     <div class="card-icon">📜</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/ly-resolution-doc/" target="_blank" rel="noopener noreferrer">立法院決議擷取及 Excel／Word 匯出工具</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>拖入總預算案或附屬單位預算審查總報告 PDF，自動擷取「通過決議 N 項」並逐段對帳，可查詢勾選，依單位預算或附屬單位預算（附表35）決議辦理情形報告表格式，匯出 Excel 或 Word，可依機關／基金或主管分檔。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-pdf">PDF 工具</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_ly_resolution_doc" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-12-14</span>
@@ -1131,10 +1289,13 @@
                     <div class="card-icon">🔎</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/audit-report-extractor/" target="_blank" rel="noopener noreferrer">審計部決算審核報告擷取工具</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                            <span class="card-tag tag-check">檢誤 / 勾稽</span>
+                        </div>
                         <p>拖入審計部附屬單位決算（營業／非營業）審核報告 PDF，自動擷取收支餘絀（基金來源用途）、餘絀撥補、現金流量、平衡表四張主要表與重要審核意見，自動檢誤加總、公式與跨表數字，可跨年度篩選，匯出 Excel 或 Word。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-pdf">PDF 工具</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_audit_report_extractor" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-12-23</span>
@@ -1148,10 +1309,12 @@
                     <div class="card-icon">📊</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/xls2spread/" target="_blank" rel="noopener noreferrer">Excel 轉對開表</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-excel">Excel / 文件整併</span>
+                        </div>
                         <p>把固資成本效益分析表這類 Excel 轉成天地線固定的奇偶頁對開表，可逐列調整列高後直接列印成 PDF。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_xls2spread" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-08-16</span>
@@ -1164,10 +1327,13 @@
                     <div class="card-icon">🏦</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/cb-budget-parser/" target="_blank" rel="noopener noreferrer">中央銀行預算書PDF解析器</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-parser">預算解析</span>
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>還原中央銀行預算書 PDF 的亂碼文字，抽出各預算表為可篩選、可匯出 xlsx 的表格。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser">預算解析</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_cb_budget_parser" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-09-23</span>
@@ -1181,10 +1347,12 @@
                     <div class="card-icon">🧮</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/exam-final-accounts-check/#check" target="_blank" rel="noopener noreferrer">考選部預決算勾稽工具</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-check">檢誤 / 勾稽</span>
+                        </div>
                         <p>檢查考選部公務與考選業務基金的決算書、預算書：表內散總與表間勾稽，各表可整列標記驗算、點擊計算機跨表對數，可匯出 xlsx。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser">預算解析</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_exam_final_accounts_check" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-11-07</span>
@@ -1198,10 +1366,12 @@
                     <div class="card-icon">📘</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/fund-reconciliation/" target="_blank" rel="noopener noreferrer">特種基金綜計表勾稽專區</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-check">檢誤 / 勾稽</span>
+                        </div>
                         <p>各綜計表間勾稽說明：長期債務舉借及償還綜計表與現金流量表之兩層勾稽架構、長轉短與跨期償還、備註範本及複核清單。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-parser">預算解析</span>
                                 <details class="video-menu">
                                     <summary class="video-menu-toggle" title="展開教學影片清單">🎬 教學影片（10）</summary>
                                     <div class="video-menu-list">
@@ -1229,10 +1399,13 @@
                     <div class="card-icon">🧾</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/accounting-report-validator/" target="_blank" rel="noopener noreferrer">會計月報電子化檢誤與 XML 轉換工作站</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-check">檢誤 / 勾稽</span>
+                            <span class="card-tag tag-api">資料 / API</span>
+                        </div>
                         <p>專為國興資訊系統產生的作業基金會計月報設計：.xls / .xlsx / .xml 匯入檔檢誤（內建 8 種電子化月報範本），並可將國興報表轉換為 SBA 電子化 Excel、單表匯入 XML 與 API 批次 XML；資料僅於瀏覽器本機處理。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_accounting_report_validator" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-12-04</span>
@@ -1246,10 +1419,12 @@
                     <div class="card-icon">⚖️</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/LawsGraphify/" target="_blank" rel="noopener noreferrer">歲計會計隨身法典（LawsGraphify）</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-law">法規 / 知識庫</span>
+                        </div>
                         <p>約 140 部主計法規、89 部特種基金收支保管規定（含法律直接規範的基金）全文，加上 91 個會計制度、5 千多筆分錄釋例（可依借貸科目搜尋）；關鍵字搜尋、加條號反向查「誰引用這條」、引用關聯圖、條文朗讀與離線使用，可加入手機主畫面。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-system">系統平台</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_lawsgraphify" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-11-13</span>
@@ -1263,11 +1438,13 @@
                     <div class="card-icon">📜</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/jason-ods-decoder/" target="_blank" rel="noopener noreferrer">捷成公文 ODS 解碼器（非官方）</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>原廠已停產的捷成公文系統 .ods 檔，在瀏覽器裡取出本文另存成 .txt；可整批拖曳資料夾、打包 ZIP 下載。檔案不上傳，執行環境自架在本站、不連外部 CDN。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
-                            </div>
+                                </div>
                             <span class="update-time">更新: 2026-11-13</span>
                         </div>
                     </div>
@@ -1279,10 +1456,12 @@
                     <div class="card-icon">📷</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/pic-calculator/" target="_blank" rel="noopener noreferrer">圖片計算機：表格辨識與驗算</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-check">檢誤 / 勾稽</span>
+                        </div>
                         <p>手機拍一張中文表格，自動辨識成表格後做橫向欄／縱向列加總驗算，標出「合計對不上」的格子。辨識全在瀏覽器完成、不上傳，可安裝成 PWA 離線使用。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-excel">Excel / 文件</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_pic_calculator" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-11-13</span>
@@ -1296,13 +1475,33 @@
                     <div class="card-icon">🔍</div>
                     <div class="card-content">
                         <h2><a class="card-link" href="https://cormort.github.io/diffpdf-web/" target="_blank" rel="noopener noreferrer">PDF 比對工具</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-pdf">PDF / 公文處理</span>
+                        </div>
                         <p>在瀏覽器內直接比對兩份 PDF 的差異，可選逐字、逐詞、版面或綜合模式；綜合模式會逐頁分出文字有改、只有版面改與相同的頁面。</p>
                         <div class="card-footer">
                             <div class="card-footer-left">
-                                <span class="card-tag tag-pdf">PDF 工具</span>
                                 <button class="video-pill-btn" type="button" data-video="tool_diffpdf_web" title="觀看工具介紹影片">🎬 介紹影片</button>
                             </div>
                             <span class="update-time">更新: 2026-09-24</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-id="subsidiary-budget-rules-tw">
+                    <button class="pin-btn" type="button" title="釘選此專案" aria-pressed="false" aria-label="釘選 附屬單位預算三規範近15年修正整理">📌</button>
+                    <div class="click-badge">載入中...</div>
+                    <div class="card-icon">📚</div>
+                    <div class="card-content">
+                        <h2><a class="card-link" href="https://cormort.github.io/subsidiary-budget-rules-tw/" target="_blank" rel="noopener noreferrer">附屬單位預算三規範近15年修正整理</a></h2>
+                        <div class="card-tags">
+                            <span class="card-tag tag-law">法規 / 知識庫</span>
+                        </div>
+                        <p>整理執行要點（100–116年度）、編製辦法（101–116年度）與共同項目編列作業規範（102–116年度）歷年修正，提供兩年條文對照、管制性項目（編列標準與執行限制）整理及各年度全文查閱。</p>
+                        <div class="card-footer">
+                            <div class="card-footer-left">
+                                </div>
+                            <span class="update-time">更新: 2026-12-30</span>
                         </div>
                     </div>
                 </article>
@@ -1859,7 +2058,8 @@
                 'cb-budget-parser': 'cb-budget-parser',
                 'exam-final-accounts-check': 'exam-final-accounts-check',
                 'fund-reconciliation': 'fund-reconciliation',
-                'accounting-report-validator': 'accounting-report-validator'
+                'accounting-report-validator': 'accounting-report-validator',
+                'subsidiary-budget-rules-tw': 'subsidiary-budget-rules-tw'
             };
 
             // QR Code：每張卡片加按鈕
@@ -2045,7 +2245,26 @@
             // 篩選：關鍵字比對卡片文字，分類比對 tag class 或釘選狀態
             const searchInput = document.getElementById('project-search');
             const chips = document.querySelectorAll('.filter-chip[data-tag]');
+            const resultStatus = document.getElementById('result-status');
+            const clearFilterBtn = document.getElementById('clear-filter-btn');
             let activeTag = '';
+            function updateChipCounts() {
+                chips.forEach(chip => {
+                    const tag = chip.dataset.tag;
+                    const count = !tag
+                        ? cardDataList.length
+                        : tag === 'pinned'
+                            ? cardDataList.filter(item => pinnedItems.includes(item.id)).length
+                            : cardDataList.filter(item => item.element.querySelector('.' + tag)).length;
+                    let badge = chip.querySelector('.chip-count');
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.className = 'chip-count';
+                        chip.append(badge);
+                    }
+                    badge.textContent = count;
+                });
+            }
             function applyFilter() {
                 const q = searchInput.value.trim().toLowerCase();
                 if (renderPending && !q && !activeTag) return renderCards();
@@ -2058,6 +2277,12 @@
                     el.hidden = !(matchTag && matchText);
                     if (!el.hidden) shown++;
                 });
+                updateChipCounts();
+                const isFiltered = Boolean(q || activeTag);
+                resultStatus.textContent = isFiltered
+                    ? `顯示 ${shown} / ${cardDataList.length} 項工具`
+                    : `共 ${cardDataList.length} 項工具`;
+                clearFilterBtn.hidden = !isFiltered;
                 document.getElementById('no-result').hidden = shown > 0;
             }
             function setActiveChip(active) {
@@ -2066,7 +2291,15 @@
                     c.setAttribute('aria-pressed', c === active);
                 });
             }
+            function resetFilters() {
+                searchInput.value = '';
+                activeTag = '';
+                const allChip = Array.from(chips).find(c => c.dataset.tag === '');
+                setActiveChip(allChip);
+                applyFilter();
+            }
             searchInput.addEventListener('input', applyFilter);
+            clearFilterBtn.addEventListener('click', resetFilters);
             chips.forEach(chip => chip.addEventListener('click', () => {
                 const tag = chip.dataset.tag;
                 if (activeTag === tag && tag !== '') {
